@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0; url=/admin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#7C3AED">
+  <link rel="icon" type="image/svg+xml" href="icons/ghost-favicon.svg">
+  <title>Panel Admin - Zayas4ka Barber</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin-style.css">
+</head>
+<body>
+  <noscript>
+    <div style="padding:20px; text-align:center;">
+      <p>Redireccionando al panel de admin...</p>
+      <p><a href="/admin">Haz clic aquí si no te redirige</a></p>
+    </div>
+  </noscript>
+  <!-- Header -->
+  
+
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar topbar--glow" role="banner">
+  <div class="brand">
+    <div class="logo">
+      <img src="img/zayas4k.png" alt="Zayas4ka Barber Logo">
+    </div>
+    <div class="brand-copy">
+      <h1 class="brand-title">Zayas4ka Barber</h1>
+      <p class="brand-sub">Carolina, Puerto Rico</p>
+    </div>
+  </div>
+
+    <nav class="main-nav" aria-label="Principal">
+      <a class="nav-link" href="index.html#booking">Reservar</a>
+      <a class="nav-link" href="index.html#servicios">Servicios</a>
+      <a class="nav-link" href="index.html#contacto">Contacto</a>
+    </nav>
+
+  </header>
+
+
+  <div class="admin-container" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-start;">
+    <!-- Login -->
+    <div id="login-section" class="section active" style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:60vh;">
+      <div class="login-box">
+        <h1>🔐 Panel Admin Zayas4ka</h1>
+        <form id="login-form">
+          <input type="password" id="admin-password" placeholder="Contraseña de admin" required>
+          <button type="submit">Acceder</button>
+        </form>
+        <p id="login-error" class="error"></p>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard-section" class="section">
+      <div class="admin-header" style="background: transparent; border: none; padding: 20px 0;">
+        <h1 style="color: #7C3AED;">📅 Panel de Reservas</h1>
+        <div class="header-actions">
+          <button id="refresh-btn" class="btn-icon">🔄 Refresh</button>
+          <button id="logout-btn" class="btn-icon">🚪 Exit</button>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="filters" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px;">
+        <input type="date" id="filter-date" placeholder="Filtrar por fecha">
+        <select id="filter-status">
+          <option value="">Todas las citas</option>
+          <option value="confirmed">✅ Confirmadas</option>
+          <option value="cancelled">❌ Canceladas</option>
+        </select>
+        <button id="period-day" style="padding: 6px 12px;">Día</button>
+        <input type="date" id="period-day-input" style="width: 140px;">
+        <button id="period-month" style="padding: 6px 12px;">Mes</button>
+        <input type="month" id="period-month-input" style="width: 120px;">
+        <button id="period-year" style="padding: 6px 12px;">Año</button>
+        <input type="number" id="period-year-input" min="2020" max="2100" style="width: 80px;">
+        <button id="add-manual-booking-btn" style="margin-left: 20px; padding: 6px 16px; background: #7C3AED; color: #fff; border: none; border-radius: 6px;">➕ Agregar Cita Manual</button>
+      </div>
+
+      <!-- Formulario de cita manual (oculto por defecto) -->
+      <div id="manual-booking-form-section" style="display:none; margin-bottom: 20px; background: #f3f3ff; border-radius: 10px; padding: 18px 20px;">
+        <form id="manual-booking-form">
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <input type="text" id="manual-name" placeholder="Nombre del cliente" required style="flex:1;">
+            <input type="text" id="manual-service" placeholder="Servicio" required style="flex:1;">
+            <input type="date" id="manual-date" required style="width: 140px;">
+            <input type="time" id="manual-time" required style="width: 110px;">
+          </div>
+          <div style="margin-top: 10px; display: flex; gap: 10px;">
+            <button type="submit" style="background: #22C55E; color: #fff; padding: 6px 18px; border: none; border-radius: 6px;">Guardar</button>
+            <button type="button" id="cancel-manual-form" style="background: #DC2626; color: #fff; padding: 6px 18px; border: none; border-radius: 6px;">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tabla de reservas -->
+      <div class="bookings-table">
+        <table>
+          <thead>
+            <tr>
+              <th>👤 Cliente</th>
+              <th>📧 Email</th>
+              <th>📱 Teléfono</th>
+              <th>📷 Instagram</th>
+              <th>✂️ Servicio</th>
+              <th>📅 Fecha</th>
+              <th>🕐 Hora</th>
+              <th>📝 Estado</th>
+              <th>⚙️ Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-body">
+            <tr class="loading">
+              <td colspan="9">📂 Cargando reservas...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Modal: Editar cita -->
+      <div id="edit-modal" class="modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2>✏️ Editar Cita</h2>
+            <button class="close-btn">&times;</button>
+          </div>
+          <form id="edit-form">
+            <input type="hidden" id="edit-id">
+            <div class="form-group">
+              <label>👤 Cliente:</label>
+              <input type="text" id="edit-name" readonly>
+            </div>
+            <div class="form-group">
+              <label>📧 Email:</label>
+              <input type="email" id="edit-email" readonly>
+            </div>
+            <div class="form-group">
+              <label>✂️ Servicio:</label>
+              <input type="text" id="edit-service" readonly>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>📅 Nueva Fecha:</label>
+                <input type="date" id="edit-date" required>
+              </div>
+              <div class="form-group">
+                <label>🕐 Nueva Hora:</label>
+                <select id="edit-time" required>
+                  <option value="">Selecciona hora</option>
+                  <option value="10:00">10:00 AM</option>
+                  <option value="11:00">11:00 AM</option>
+                  <option value="12:00">12:00 PM</option>
+                  <option value="14:00">02:00 PM</option>
+                  <option value="15:00">03:00 PM</option>
+                  <option value="16:00">04:00 PM</option>
+                  <option value="17:00">05:00 PM</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>📝 Notas:</label>
+              <textarea id="edit-notes" placeholder="Notas internas (no se envía al cliente)"></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-save">💾 Guardar Cambios</button>
+              <button type="button" class="btn-cancel">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Modal: Cancelar cita -->
+      <div id="cancel-modal" class="modal">
+        <div class="modal-content modal-small">
+          <div class="modal-header">
+            <h2>❌ Cancelar Cita</h2>
+            <button class="close-btn">&times;</button>
+          </div>
+          <form id="cancel-form">
+            <input type="hidden" id="cancel-id">
+            <p id="cancel-client-name"></p>
+            <div class="form-group">
+              <label>📝 Razón de cancelación:</label>
+              <textarea id="cancel-reason" placeholder="Ej: Cliente solicitó cancelación" required></textarea>
+            </div>
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="notify-client">
+                📧 Notificar al cliente por email
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-delete">❌ Confirmar Cancelación</button>
+              <button type="button" class="btn-cancel">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Mensaje de estado -->
+      <div id="status-message"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <span id="contacto" style="position:relative;top:-90px;display:block;height:0;"></span>
+  <footer class="footer container" role="contentinfo">
+    <div class="footer-grid">
+<div>
+  <strong class="footer-title">Zayas4ka Barber</strong><br>
+  Carolina, Puerto Rico<br>
+  <a class="footer-link" href="tel:+19393976152" style="color:#ffffff; background: transparent; border: 2px solid #7C3AED; border-radius: 8px; padding:6px 10px; text-decoration: none; font-weight:700; display:inline-block;">+1 (939) 397-6152</a><br>
+  <a id="whats-link" class="footer-link" href="https://wa.me/19393976152" target="_blank" rel="noopener" style="color:#ffffff; background: transparent; border: 2px solid #7C3AED; border-radius: 8px; padding:6px 10px; text-decoration: none; font-weight:700; display:inline-block;">WhatsApp directo</a>
+</div>
+
+      <div>
+        <strong class="footer-title">Horario</strong>
+        <ul class="hours">
+          <li>Mar–Sáb: 8:00am–7:00pm</li>
+          <li>Dom–Lun: Cerrado</li>
+        </ul>
+<a href="https://www.google.com/maps?q=18.401229,-65.978002" target="_blank" rel="noopener" style="color:#ffffff; font-weight:700; text-decoration: none; display:inline-block; margin-top:8px;">
+  📍 Abrir en Google Maps
+</a>
+<iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.4920844289316!2d-65.97800232341222!3d18.40122969999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c2cf1fad2e4e4e1%3A0x1234567890abcdef!2sZayas%204K%20Barber!5e0!3m2!1ses!2spr!4v1702512000000"
+  width="100%"
+  height="320"
+  style="border:0; border-radius: 10px; box-shadow: 0 10px 30px rgba(76,29,149,.15);"
+  allowfullscreen=""
+  loading="lazy"
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
+
+<!-- Link para abrir en Google Maps si quieren verlo completo -->
+
+      </div>
+      <div>
+        <strong class="footer-title">Confianza</strong>
+        <ul class="trust">
+          <li>⭐ 5 / Clientes satisfechos</li>
+          <li>🔒 Citas seguras</li>
+          <li>🗓️ Recordatorios via email</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footnote">
+      <small>© Zayas4ka Barber — Barbero Profesional Graduado. No-show, pierde cita.</small>
+    </div>
+  </footer>
+
+  <!-- Footer Legal y Políticas -->
+  <footer style="background: linear-gradient(180deg, rgba(17,17,26,.95), rgba(11,11,18,.98)); border-top: 1px solid rgba(168,85,247,.2); padding: 40px 20px; margin-top: 30px;">
+    <div style="max-width: 1100px; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 30px;">
+        
+        <!-- Sobre Zayas4ka -->
+        <div>
+          <h4 style="color: #A855F7; font-size: 1.1em; margin-bottom: 15px; font-weight: 700;">ℹ️ Sobre Zayas4ka</h4>
+          <p style="color: rgba(245,246,255,0.8); font-size: 0.95em; line-height: 1.6; margin: 0;">
+            Barbero profesional con <strong>más de 7 años de experiencia</strong> en cortes modernos y tradicionales. Graduado y certificado con altos estándares de higiene y calidad de servicio.
+          </p>
+        </div>
+
+        <!-- Políticas de Citas -->
+        <div>
+          <h4 style="color: #A855F7; font-size: 1.1em; margin-bottom: 15px; font-weight: 700;">📋 Políticas de Citas</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; color: rgba(245,246,255,0.8); font-size: 0.95em;">
+            <li style="margin-bottom: 8px;">✅ Confirmación por email</li>
+            <li style="margin-bottom: 8px;">⏰ Cancelar con 24 horas</li>
+            <li style="margin-bottom: 8px;">❌ No-show pierde cita</li>
+            <li style="margin-bottom: 8px;">💰 Pago al llegar</li>
+            <li>🏠 Visitas a domicilio disponibles</li>
+          </ul>
+        </div>
+
+        <!-- Métodos de Pago -->
+        <div>
+          <h4 style="color: #A855F7; font-size: 1.1em; margin-bottom: 15px; font-weight: 700;">💳 Métodos de Pago</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; color: rgba(245,246,255,0.8); font-size: 0.95em;">
+            <li style="margin-bottom: 8px;">💵 Efectivo</li>
+            <li style="margin-bottom: 8px;">📱 ATH Móvil</li>
+            <li>🔵 PayPal</li>
+          </ul>
+        </div>
+
+        <!-- Enlaces Legales -->
+        <div>
+          <h4 style="color: #7C3AED; font-size: 1.2em; margin-bottom: 15px; font-weight: 800;">⚖️ Legal</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; color: rgba(245,246,255,0.9); font-size: 1.05em;">
+            <li style="margin-bottom: 10px;"><a href="#" onclick="openPolicyModal('terms'); return false;" style="color:#ffffff; background: transparent; border: 2px solid #7C3AED; border-radius: 8px; padding:6px 10px; text-decoration: none; cursor: pointer; font-weight:700; display:inline-block;">Términos y Condiciones</a></li>
+            <li style="margin-bottom: 10px;"><a href="#" onclick="openPolicyModal('privacy'); return false;" style="color:#ffffff; background: transparent; border: 2px solid #7C3AED; border-radius: 8px; padding:6px 10px; text-decoration: none; cursor: pointer; font-weight:700; display:inline-block;">Política de Privacidad</a></li>
+            <li><a href="#" onclick="openPolicyModal('cancellation'); return false;" style="color:#ffffff; background: transparent; border: 2px solid #7C3AED; border-radius: 8px; padding:6px 10px; text-decoration: none; cursor: pointer; font-weight:700; display:inline-block;">Política de Cancelación</a></li>
+          </ul>
+        </div>
+
+        <!-- Certificaciones -->
+        <div>
+          <h4 style="color: #A855F7; font-size: 1.1em; margin-bottom: 15px; font-weight: 700;">🏆 Certificaciones</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; color: rgba(245,246,255,0.8); font-size: 0.95em;">
+            <li style="margin-bottom: 8px;">✓ Barbero Licenciado</li>
+            <li style="margin-bottom: 8px;">✓ Higiene y Sanitización</li>
+            <li style="margin-bottom: 8px;">✓ Servicio Profesional</li>
+            <li>✓ Experiencia 7+ años</li>
+          </ul>
+        </div>
+
+        <!-- Contacto y Redes -->
+        <div>
+          <h4 style="color: #A855F7; font-size: 1.1em; margin-bottom: 15px; font-weight: 700;">📞 Contacto</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; color: rgba(245,246,255,0.8); font-size: 0.95em;">
+            <li style="margin-bottom: 8px;">📱 WhatsApp: <a href="https://wa.me/19393976152" style="color: #A855F7;" target="_blank">+1 (939) 397-6152</a></li>
+            <li style="margin-bottom: 8px;">📧 Email: <a href="mailto:info@zayas4ka.com" style="color: #A855F7;">info@zayas4ka.com</a></li>
+            <li>📍 Carolina, PR</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div style="height: 1px; background: rgba(168,85,247,.2); margin: 25px 0;"></div>
+
+      <!-- Legal Footer -->
+      <div style="text-align: center; color: rgba(245,246,255,0.6); font-size: 0.85em; line-height: 1.6;">
+        <p style="margin: 10px 0;">
+          <strong style="color: rgba(245,246,255,0.8);">Zayas4ka Barber</strong> • Barbero Profesional Graduado • Servicio Garantizado
+        </p>
+        <p style="margin: 10px 0;">
+          © 2025 Zayas4ka Barber. Todos los derechos reservados. | 
+          <a href="#" onclick="openPolicyModal('terms'); return false;" style="color:#ffffff; background: transparent; border: 2px solid #7C3AED; border-radius: 8px; padding:6px 10px; text-decoration: none; cursor: pointer; font-weight:700; display:inline-block;">Términos de Uso</a> | 
+          <a href="#" onclick="openPolicyModal('privacy'); return false;" style="color:#ffffff; background: transparent; border: 2px solid #7C3AED; border-radius: 8px; padding:6px 10px; text-decoration: none; cursor: pointer; font-weight:700; display:inline-block;">Privacidad</a> | 
+          <a href="#" onclick="openPolicyModal('cookies'); return false;" style="color:#ffffff; background: transparent; border: 2px solid #7C3AED; border-radius: 8px; padding:6px 10px; text-decoration: none; cursor: pointer; font-weight:700; display:inline-block;">Cookies</a> |
+      </div>
+    </div>
+
+    <!-- High Cloud8 Futuristic Footer -->
+  </div> <!-- Cierra admin-container -->
+<section id="highcloud8-footer" style="width:100vw; min-height:300px; display:flex; justify-content:center; align-items:center; text-align:center; font-family:Arial, sans-serif; color:#000; background:#ffffff; position:relative; overflow:hidden;">
+  <!-- Fondo tecnológico animado -->
+  <canvas id="highcloud8FooterCanvas" style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:0;"></canvas>
+  <!-- Contenido principal -->
+  <div style="position:relative; z-index:1; max-width:1200px; padding:0 20px;">
+    <a href="https://www.highcloud8.com" target="_blank" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; margin-bottom:25px; gap:12px;">
+      <img src="https://www.highcloud8.com/img/highcloud8-2.PNG" alt="High Cloud8 Logo" class="highcloud8-logo" style="height:70px; max-width:120px; width:auto; margin-right:20px; animation: pulse 2s infinite; border-radius:12px; object-fit:contain;">
+      <span style="font-size:42px; font-weight:bold; letter-spacing:1px; color:#196eee; text-shadow:0 0 12px #c4a1fa, 0 0 2px #000; position:relative">
+        High Cloud 8
+        <span style="font-size:0.7em; font-weight:500; margin-left:10px; vertical-align:middle; color:#7C3AED; background:rgba(124,58,237,0.08); border-radius:6px; padding:2px 8px; box-shadow:0 0 8px #c4a1fa; display:inline-flex; align-items:center; gap:4px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="margin-right:2px;" xmlns="http://www.w3.org/2000/svg"><path d="M14 3H21V10" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 14L21 3" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 21H3V3" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Ir a la página
+        </span>
+      </span>
+    </a>
+<p style="margin-top:16px; font-size:17px; font-weight:600; color:#000000; text-shadow:0 0 4px #c4a1fa; letter-spacing:0.2px;">
+  Diseño y desarrollo web por <span style="color:#1074ee; text-decoration:underline;">High Cloud 8</span> para el uso personal de Zayas4ka.
+</p>
+
+    <p style="margin-top:15px; font-size:20px; font-weight:500;">© 2025 High Cloud 8. Todos los derechos reservados. <span style="font-weight:bold;">®</span></p>
+
+  </div>
+</section>
+
+<style>
+@keyframes pulse {
+  0% { transform: scale(1); filter: drop-shadow(0 0 3px #000); }
+  50% { transform: scale(1.1); filter: drop-shadow(0 0 10px #000); }
+  100% { transform: scale(1); filter: drop-shadow(0 0 3px #000); }
+}
+/* Logo High Cloud8 responsivo y más grande */
+.highcloud8-logo {
+  height: 110px;
+  max-width: 180px;
+  width: auto;
+  margin-right: 28px;
+  animation: pulse 2s infinite;
+  border-radius: 16px;
+  object-fit: contain;
+}
+@media (max-width: 600px) {
+  .highcloud8-logo {
+    height: 110px;
+    max-width: 180px;
+    margin-right: 10px;
+  }
+}
+/* Glow para el texto del link High Cloud8 */
+.highcloud8-link {
+  color: #7C3AED;
+  text-shadow: 0 0 12px #c4a1fa, 0 0 2px #7C3AED;
+  transition: text-shadow .18s, color .18s;
+}
+.highcloud8-link:hover {
+  color: #a78bfa;
+  text-shadow: 0 0 18px #c4a1fa, 0 0 6px #7C3AED;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+</style>
+
+<script>
+const canvas = document.getElementById('highcloud8FooterCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = 600;
+let particles = [];
+const particleCount = 80;
+for(let i=0;i<particleCount;i++){
+  particles.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    radius: Math.random()*2 + 1.5,
+    vx: (Math.random()-0.5)*1.2,
+    vy: (Math.random()-0.5)*1.2
+  });
+}
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+    ctx.fillStyle = "#8B5CF6";
+    ctx.fill();
+  });
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      let dx = particles[i].x - particles[j].x;
+      let dy = particles[i].y - particles[j].y;
+      let dist = Math.sqrt(dx*dx + dy*dy);
+      if(dist < 120){
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = 'rgba(139,92,246,0.2)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+  }
+  particles.forEach(p=>{
+    p.x += p.vx;
+    p.y += p.vy;
+    if(p.x<0 || p.x>canvas.width) p.vx*=-1;
+    if(p.y<0 || p.y>canvas.height) p.vy*=-1;
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+window.addEventListener('resize', ()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = 600;
+});
+</script>
+  </footer>
+
+  <!-- Policy Modals -->
+  <div id="policy-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); z-index: 2000; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: white; border-radius: 18px; max-width: 720px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 34px; box-shadow: 0 24px 70px rgba(0,0,0,0.35);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 2px solid #eee;">
+        <h2 id="policy-title" style="color: #7C3AED; margin: 0; font-size: 1.8em; font-weight:800;"></h2>
+        <button onclick="closePolicyModal()" style="background: none; border: none; font-size: 30px; cursor: pointer; color: #999;">&times;</button>
+      </div>
+      <div id="policy-content" style="color: #0f172a; font-size: 1.05em; line-height: 1.9;"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js?v=3" defer></script>
+  <script>
+    function scrollToSection(event, id) {
+      event.preventDefault();
+      const el = document.getElementById(id);
+      if (el) {
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 0);
+      }
+    }
+  </script>
+  <script src="js/policies.js" defer></script>
+
+  <!-- Schema.org para SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarberShop",
+    "name": "Zayas4ka Barber",
+    "image": "https://zayas4k.com/img/zayas4k.png",
+    "description": "Barbería profesional en Carolina, Puerto Rico. Cortes precisos, barba definida, servicio de calidad.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Carolina",
+      "addressLocality": "Carolina",
+      "addressRegion": "PR",
+      "postalCode": "00987",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 18.401229,
+      "longitude": -65.978002
+    },
+    "telephone": "+1-939-397-6152",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "10:00",
+        "closes": "19:00"
+      }
+    ],
+    "priceRange": "$40-$100",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5",
+      "reviewCount": "50"
+    }
+  }
+  </script>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/19393976152?text=Hola%2C%20quiero%20hacer%20una%20cita" 
+     target="_blank" 
+     rel="noopener"
+     aria-label="Contactar por WhatsApp"
+     style="
+       position: fixed;
+       bottom: 25px;
+       right: 25px;
+       width: 60px;
+       height: 60px;
+       background: #25D366;
+       border-radius: 50%;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+       z-index: 998;
+       animation: pulse 2s ease-in-out infinite;
+     ">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="white" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.1-.472-.149-.672.15-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.672-1.612-.92-2.206-.242-.579-.487-.5-.672-.51l-.573-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.693.625.712.227 1.36.195 1.872.118.571-.085 1.758-.718 2.006-1.41.248-.694.248-1.29.173-1.41-.074-.12-.273-.198-.57-.347z"/>
+      <path d="M20.52 3.48A11.865 11.865 0 0 0 12 0C5.373 0 0 5.373 0 12c0 2.113.55 4.083 1.51 5.822L0 24l6.36-1.51A11.936 11.936 0 0 0 12 24c6.627 0 12-5.373 12-12a11.897 11.897 0 0 0-3.48-8.52zM12 22c-1.96 0-3.792-.525-5.36-1.44l-.384-.228-3.777.898.897-3.772-.234-.387C2.525 15.79 2 13.958 2 12 2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/>
+    </svg>
+  </a>
+
+</body>
+</html>

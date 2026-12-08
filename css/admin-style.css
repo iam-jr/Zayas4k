@@ -1,0 +1,674 @@
+/* Admin Panel Scoped Styles */
+.admin-container .modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(60, 16, 120, 0.25);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+.admin-container .modal-content {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 40px #0002;
+  padding: 32px 24px;
+  position: relative;
+  max-width: 600px;
+  width: 100%;
+}
+/* =======================
+   Admin Panel - Light Theme
+   ======================= */
+
+/* =======================
+   Variables
+======================= */
+/* Variables solo afectan admin si se usan dentro de .admin-container */
+.admin-container {
+  --primary: #6D28D9;
+  --primary-dark: #4C1D95;
+  --primary-light: #A78BFA;
+  --danger: #DC2626;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --bg: #1e1e1e;
+  --surface: #2a2f36;
+  --surface-alt: #343a40;
+  --border: rgba(255,255,255,.12);
+  --text: #e5e7eb;
+  --text-muted: rgba(229,231,235,.70);
+}
+  --primary: #6D28D9; /* Violet */
+  --primary-dark: #4C1D95;
+  --primary-light: #A78BFA;
+  --danger: #DC2626;
+  --success: #10B981; /* Emerald for positive totals */
+  --warning: #F59E0B;
+  --bg: #1e1e1e;
+  --surface: #2a2f36;
+  --surface-alt: #343a40;
+  --border: rgba(255,255,255,.12);
+  --text: #e5e7eb;
+  --text-muted: rgba(229,231,235,.70);
+}
+
+/* =======================
+   Global
+======================= */
+ .admin-container * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ .admin-container html {
+  scroll-behavior: smooth;
+}
+
+/* =======================
+   Animaciones Premium
+======================= */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+/* Efecto hover para tarjetas métricas */
+[style*="backdrop-filter"]:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2) !important;
+  transition: all 0.3s ease !important;
+}
+
+ .admin-container body {
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: max(0rem, env(safe-area-inset-top));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* =======================
+   Header
+======================= */
+.admin-container .brand-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  text-decoration: none;
+}
+
+.brand-link:hover {
+  opacity: 0.8;
+}
+
+.admin-container .brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.admin-container .brand .logo img {
+  width: 60px;
+  height: auto;
+  display: block;
+}
+
+.admin-container .brand .brand-title {
+  color: var(--primary);
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.admin-container .admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  background: linear-gradient(180deg, var(--surface), var(--surface-alt));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 30px;
+  box-shadow: 0 6px 20px rgba(76,29,149,.06);
+}
+
+.admin-container .admin-header h1 {
+  font-size: 26px;
+  color: var(--primary);
+}
+
+.admin-container .header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.admin-container .btn-icon {
+  padding: 10px 14px;
+  background: rgba(124,58,237,.12);
+  border: 1px solid rgba(168,85,247,.35);
+  color: var(--text);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.admin-container .btn-icon:hover {
+  background: rgba(124,58,237,.18);
+  box-shadow: 0 6px 18px rgba(76,29,149,.12);
+}
+
+/* =======================
+   Footer
+======================= */
+.admin-container .admin-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 20px;
+  text-align: center;
+  margin-top: auto;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* =======================
+   Container
+======================= */
+.admin-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* =======================
+   Login Box
+======================= */
+.admin-container .login-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px;
+  max-width: 400px;
+  margin: 100px auto;
+  box-shadow: 0 10px 30px rgba(124,58,237,.15);
+}
+
+.admin-container .login-box h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: var(--primary);
+  font-size: 24px;
+}
+
+.admin-container .login-box input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  background: rgba(0,0,0,.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.admin-container .login-box input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(124,58,237,.1);
+}
+
+.admin-container .login-box button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, var(--primary), #6D28D9);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.admin-container .login-box button:hover {
+  transform: translateY(-2px);
+}
+
+.admin-container .error {
+  color: var(--danger);
+  margin-top: 10px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* =======================
+   Sections
+======================= */
+.admin-container .section {
+  display: none;
+}
+
+.admin-container .section.active {
+  display: block;
+}
+
+/* =======================
+   Filters
+======================= */
+.admin-container .filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.admin-container .filters input,
+.admin-container .filters select {
+  padding: 10px 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.admin-container .filters input:focus,
+.admin-container .filters select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* =======================
+   Table
+======================= */
+.admin-container .bookings-table {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: auto;
+}
+
+.admin-container table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-container thead {
+  background: linear-gradient(180deg, rgba(109,40,217,.08), rgba(109,40,217,.04));
+  border-bottom: 2px solid var(--border);
+}
+
+.admin-container th, .admin-container td {
+  padding: 15px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.admin-container th {
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.admin-container td {
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-container tbody tr:hover {
+  background: rgba(109,40,217,.05);
+}
+
+.admin-container tbody tr.loading td {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+}
+
+
+
+/* Status badges */
+.admin-container .status-confirmed {
+  display: inline-block;
+  padding: 4px 12px;
+  background: rgba(16,185,129,.18);
+  color: var(--success);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-container .status-cancelled {
+  display: inline-block;
+  padding: 4px 12px;
+  background: rgba(220,38,38,.2);
+  color: var(--danger);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+
+/* Actions */
+.admin-container .actions {
+  display: flex;
+  gap: 5px;
+}
+
+.admin-container .btn-edit,
+.admin-container .btn-delete {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.admin-container .btn-edit {
+  background: rgba(124,58,237,.12);
+  border: 1px solid rgba(168,85,247,.35);
+  color: var(--text);
+}
+
+.admin-container .btn-edit:hover {
+  background: rgba(124,58,237,.18);
+}
+
+.admin-container .btn-delete {
+  background: rgba(220,38,38,.2);
+  color: var(--danger);
+  border: 1px solid rgba(220,38,38,.35);
+}
+
+.admin-container .btn-delete:hover {
+  background: rgba(220,38,38,.3);
+}
+
+/* =======================
+   Modal
+======================= */
+.admin-container .modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,.5);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-container .modal.active {
+  display: flex;
+}
+
+.admin-container .modal-content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 30px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,.1);
+}
+
+.admin-container .modal-small {
+  max-width: 400px;
+}
+
+.admin-container .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-container .modal-header h2 {
+  color: var(--primary);
+  font-size: 22px;
+}
+
+.admin-container .close-btn {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 28px;
+  cursor: pointer;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-container .close-btn:hover {
+  color: var(--danger);
+}
+
+/* =======================
+   Forms
+======================= */
+.admin-container .form-group {
+  margin-bottom: 20px;
+}
+
+.admin-container .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.admin-container label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.admin-container input[type="text"],
+.admin-container input[type="email"],
+.admin-container input[type="date"],
+.admin-container input[type="time"],
+.admin-container select,
+.admin-container textarea {
+  width: 100%;
+  padding: 12px;
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+}
+
+.admin-container input:focus,
+.admin-container select:focus,
+.admin-container textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(124,58,237,.1);
+}
+
+.admin-container textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.admin-container input[readonly] {
+  background: rgba(0,0,0,.02);
+  color: #999;
+  cursor: not-allowed;
+}
+
+.admin-container input[type="checkbox"] {
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+.admin-container .form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+
+.admin-container .btn-save {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.admin-container .btn-save:hover {
+  transform: translateY(-2px);
+}
+
+.admin-container .btn-cancel {
+  padding: 10px 20px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(168,85,247,.35);
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.admin-container .btn-cancel:hover {
+  background: rgba(124,58,237,.15);
+}
+
+.admin-container .btn-delete {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, var(--danger), #b91c1c);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.admin-container .btn-delete:hover {
+  transform: translateY(-2px);
+}
+
+/* =======================
+   Status Messages
+======================= */
+.admin-container #status-message {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 15px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  display: none;
+  z-index: 2000;
+  animation: slideIn 0.3s ease;
+}
+
+.admin-container #status-message.show {
+  display: block;
+}
+
+.admin-container #status-message.success {
+  background: rgba(22,163,74,.2);
+  color: #16A34A;
+  border: 1px solid rgba(34,197,94,.3);
+}
+
+.admin-container #status-message.error {
+  background: rgba(220,38,38,.2);
+  color: var(--danger);
+  border: 1px solid rgba(220,38,38,.3);
+}
+
+.admin-container @keyframes slideIn {
+  from { transform: translateX(400px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* =======================
+   Responsive - Tablet
+======================= */
+@media (max-width: 1024px) {
+  .admin-container { padding: 15px; }
+  .admin-container table { font-size: 13px; }
+  .admin-container th, .admin-container td { padding: 12px 8px; }
+  .admin-container .login-box { padding: 30px 20px; max-width: 90%; }
+}
+
+/* =======================
+   Responsive - Mobile
+======================= */
+@media (max-width: 768px) {
+  .admin-container { padding: 10px; max-width: 100%; }
+
+  /* Admin Header */
+  .admin-container .admin-header { flex-direction: column; gap: 12px; padding: 15px; margin-bottom: 20px; }
+  .admin-container .admin-header h1 { font-size: 20px; width: 100%; }
+  .admin-container .header-actions { width: 100%; gap: 8px; }
+  .admin-container .btn-icon { flex: 1; padding: 8px 10px; font-size: 12px; }
+
+  /* Filters */
+  .admin-container .filters { flex-direction: column; gap: 10px; margin-bottom: 15px; }
+  .admin-container .filters input, .admin-container .filters select { padding: 8px 12px; font-size: 13px; }
+
+  /* Table - tarjeta */
+  .admin-container .bookings-table table, .admin-container .bookings-table thead, .admin-container .bookings-table tbody, .admin-container .bookings-table th, .admin-container .bookings-table td, .admin-container .bookings-table tr { display: block; width: 100%; }
+  .admin-container .bookings-table thead tr { display: none; }
+  .admin-container .bookings-table tbody tr { margin-bottom: 15px; background: var(--surface); border-radius: 12px; padding: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+  .admin-container .bookings-table tbody td { display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid rgba(0,0,0,.05); font-size: 14px; }
+  .admin-container .bookings-table tbody td::before { content: attr(data-label); font-weight: 600; color: var(--text-muted); flex: 1; }
+  .admin-container .actions { gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .admin-container .btn-edit, .admin-container .btn-delete { flex: 1; padding: 8px; font-size: 13px; }
+  .admin-container .status-confirmed, .admin-container .status-cancelled { font-size: 12px; padding: 3px 8px; }
+
+  /* Login */
+  .admin-container .login-box { padding: 25px 15px; margin: 50px auto; max-width: 95%; border-radius: 12px; }
+  .admin-container .login-box h1 { font-size: 20px; margin-bottom: 20px; }
+  .admin-container .login-box input { padding: 10px; font-size: 14px; margin-bottom: 12px; }
+  .admin-container .login-box button { padding: 10px; font-size: 14px; }
+}

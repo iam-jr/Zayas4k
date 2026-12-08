@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#7C3AED">
+  <link rel="icon" type="image/svg+xml" href="../icons/ghost-favicon.svg">
+  <title>Panel Admin - Zayas4ka Barber</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin-style.css">
+</head>
+<body>
+  <!-- Header -->
+ <header class="topbar topbar--glow" role="banner">
+    <a href="../index.html#top" class="brand-link">
+      <div class="brand">
+        <div class="logo">
+          <img src="../img/zayas4k.png" alt="Zayas4ka Barber Logo">
+        </div>
+        <div class="brand-copy">
+          <h1 class="brand-title">Zayas4ka</h1>
+          <p class="brand-sub">Carolina, Puerto Rico</p>
+        </div>
+      </div>
+    </a>
+    <nav class="main-nav" aria-label="Principal">
+      <a class="nav-link" href="../index.html#como-reservar">Reservar</a>
+      <a class="nav-link" href="../index.html#servicios">Servicios</a>
+      <a class="nav-link" href="../index.html#politicas">Políticas</a>
+      <a class="nav-link" href="../index.html#contacto">Contacto</a>
+    </nav>
+
+  </header>
+  <!-- Sección Hero Admin -->
+  <section style="background: linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%, #4C1D95 100%); padding: 40px 20px 30px; position: relative; overflow: visible; box-shadow: 0 10px 30px rgba(124, 58, 237, 0.3);">
+    <!-- Patrón decorativo animado -->
+    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 0.08; background-image: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,.2) 20px, rgba(255,255,255,.2) 40px); z-index: 0;"></div>
+    
+    <!-- Partículas decorativas -->
+    <div style="position: absolute; top: 10%; left: 5%; width: 100px; height: 100px; background: rgba(255,255,255,0.05); border-radius: 50%; filter: blur(40px); z-index: 0;"></div>
+    <div style="position: absolute; bottom: 10%; right: 5%; width: 150px; height: 150px; background: rgba(255,255,255,0.05); border-radius: 50%; filter: blur(50px); z-index: 0;"></div>
+    
+    <!-- Contenido -->
+    <div style="position: relative; z-index: 10; max-width: 1200px; margin: 0 auto;">
+      <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 25px;">
+        <!-- Logo premium con efecto glassmorphism -->
+        <div style="margin-bottom: 20px; position: relative; z-index: 15;">
+          <div style="position: absolute; inset: -5px; background: linear-gradient(45deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1)); border-radius: 50%; filter: blur(10px); z-index: 12;"></div>
+          <img src="../img/zayas4k.png" alt="Zayas4ka Logo" style="width: 120px; height: 120px; border-radius: 50%; border: 4px solid white; box-shadow: 0 10px 40px rgba(0,0,0,0.4); background: white; padding: 0; position: relative; z-index: 13; object-fit: contain;">
+        </div>
+        
+        <!-- Título con efecto premium -->
+        <div style="text-align: center;">
+          <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 10px;">
+            <div style="font-size: 2em; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));">🔐</div>
+            <h1 style="color: white; font-size: 2.2em; margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: 3px; text-shadow: 0 4px 12px rgba(0,0,0,0.5);">
+              Admin Panel
+            </h1>
+            <div style="font-size: 2em; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));">💼</div>
+          </div>
+          
+          <p style="color: rgba(255,255,255,0.95); font-size: 1.1em; margin: 0 0 20px 0; font-weight: 500; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">
+            Sistema Profesional de Gestión de Citas
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Indicador de scroll mejorado -->
+  <div style="text-align: center; padding: 8px 0 8px; background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%); border-bottom: 2px solid rgba(124, 58, 237, 0.3); box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); margin-top: -5px;">
+    <p style="color: #7C3AED; font-weight: 700; margin: 0 0 4px 0; font-size: 0.75em; text-transform: uppercase; letter-spacing: 1px;">
+      🔐 Inicia Sesión
+    </p>
+  </div>
+
+
+  <div class="admin-container">
+    <!-- Login -->
+    <div id="login-section" class="section active">
+      <div class="login-box">
+        <h1>🔐 Zayas4ka</h1>
+        <form id="login-form">
+          <label for="admin-password">Contraseña de admin:</label>
+          <input type="password" id="admin-password" placeholder="Contraseña de admin" required>
+          <button type="submit">Acceder</button>
+        </form>
+        <p id="login-error" class="error"></p>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard-section" class="section">
+      <div class="admin-header" style="background: transparent; border: none; padding: 20px 0;">
+        <h1 style="color: #7C3AED;">📅 Panel de Reservas</h1>
+        <div class="header-actions">
+          <button id="add-manual-booking-btn" class="btn-icon" style="background: #22C55E; color: white;">➕ Agregar Cita Manual</button>
+          <button id="logout-btn" class="btn-icon">🚪 Exit</button>
+        </div>
+      </div>
+
+      <!-- Citas Próximas (Solo después de login) -->
+      <div style="background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(168, 85, 247, 0.05)); border: 2px solid rgba(168, 85, 247, 0.3); border-radius: 16px; padding: 25px; margin-bottom: 25px;">
+        <h3 style="color: #7C3AED; margin-top: 0; font-size: 1.3em;">📅 Citas Próximas</h3>
+        <div id="upcoming-bookings" style="display: grid; gap: 12px;">
+          <div style="text-align: center; color: #666; padding: 20px;">Cargando citas próximas...</div>
+        </div>
+      </div>
+
+      <!-- Selector de período y resumen de ingresos -->
+      <div style="display:flex; align-items:center; gap: 12px; background: rgba(124,58,237,0.08); border: 1px solid rgba(124,58,237,0.25); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; flex-wrap: wrap;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-weight:700; color:#7C3AED;">💵 Ingresos</span>
+          <span id="metric-period-label" style="color:#4C1D95; font-size:0.9em; margin-left:10px; font-weight:600;">Periodo actual</span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:nowrap;">
+          <button id="period-day" class="btn-icon" style="background:rgba(124,58,237,0.15); color:#4C1D95; padding:10px 18px; border:none; border-radius:8px; cursor:pointer; font-weight:600; transition:all 0.2s; white-space:nowrap; min-width:60px; font-size:0.95em;">Día</button>
+          <button id="period-month" class="btn-icon" style="background:#7C3AED; color:white; padding:10px 18px; border:none; border-radius:8px; cursor:pointer; font-weight:600; transition:all 0.2s; white-space:nowrap; min-width:60px; font-size:0.95em;">Mes</button>
+          <button id="period-year" class="btn-icon" style="background:rgba(124,58,237,0.15); color:#4C1D95; padding:10px 18px; border:none; border-radius:8px; cursor:pointer; font-weight:600; transition:all 0.2s; white-space:nowrap; min-width:60px; font-size:0.95em;">Año</button>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input id="period-day-input" type="date" style="padding:8px 12px; border:1px solid rgba(124,58,237,0.4); border-radius:8px; display:none; font-size:0.95em;" />
+          <input id="period-month-input" type="month" style="padding:8px 12px; border:1px solid rgba(124,58,237,0.4); border-radius:8px; display:block; font-size:0.95em;" />
+          <input id="period-year-input" type="number" min="2000" max="2100" placeholder="2025" style="width:100px; padding:8px 12px; border:1px solid rgba(124,58,237,0.4); border-radius:8px; display:none; font-size:0.95em;" />
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; color:#4C1D95; margin-left:auto;">
+          <span style="font-size:0.9em; font-weight:600;">Total</span>
+           <strong style="color:#7C3AED; font-size:1.2em; font-weight:800;">$<span id="metric-period-total">0</span></strong>
+        </div>
+      </div>
+
+      <!-- Métricas de Servicios y Ingresos -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 14px; margin-bottom: 20px;">
+        <!-- Métrica: Corte -->
+        <div style="background: #22C55E; border-radius: 10px; padding: 18px 14px; text-align: center; box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);">
+          <div style="font-size: 1.8em; margin-bottom: 8px;">✂️</div>
+          <h4 style="color: #ffffff; margin: 0 0 8px 0; font-size: 0.85em; font-weight: 600;">Cortes</h4>
+          <div style="color: #ffffff; font-size: 1.8em; font-weight: 800; margin: 4px 0;">
+            <span id="metric-corte-count">0</span>
+          </div>
+          <div style="color: #ffffff; font-size: 0.9em; opacity: 0.95; font-weight: 600;">$<span id="metric-corte-revenue">0</span></div>
+        </div>
+
+        <!-- Métrica: Barba -->
+        <div style="background: #A855F7; border-radius: 10px; padding: 18px 14px; text-align: center; box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);">
+          <div style="font-size: 1.8em; margin-bottom: 8px;">🧔</div>
+          <h4 style="color: #ffffff; margin: 0 0 8px 0; font-size: 0.85em; font-weight: 600;">Corte/Barba</h4>
+          <div style="color: #ffffff; font-size: 1.8em; font-weight: 800; margin: 4px 0;">
+            <span id="metric-barba-count">0</span>
+          </div>
+          <div style="color: #ffffff; font-size: 0.9em; opacity: 0.95; font-weight: 600;">$<span id="metric-barba-revenue">0</span></div>
+        </div>
+
+        <!-- Métrica: Combo -->
+        <div style="background: #3B82F6; border-radius: 10px; padding: 18px 14px; text-align: center; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);">
+          <div style="font-size: 1.8em; margin-bottom: 8px;">💈</div>
+          <h4 style="color: #ffffff; margin: 0 0 8px 0; font-size: 0.85em; font-weight: 600;">Combos</h4>
+          <div style="color: #ffffff; font-size: 1.8em; font-weight: 800; margin: 4px 0;">
+            <span id="metric-combo-count">0</span>
+          </div>
+          <div style="color: #ffffff; font-size: 0.9em; opacity: 0.95; font-weight: 600;">$<span id="metric-combo-revenue">0</span></div>
+        </div>
+
+        <!-- Métrica: House Call -->
+        <div style="background: #F97316; border-radius: 10px; padding: 18px 14px; text-align: center; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);">
+          <div style="font-size: 1.8em; margin-bottom: 8px;">🏠</div>
+          <h4 style="color: #ffffff; margin: 0 0 8px 0; font-size: 0.85em; font-weight: 600;">House Calls</h4>
+          <div style="color: #ffffff; font-size: 1.8em; font-weight: 800; margin: 4px 0;">
+            <span id="metric-housecall-count">0</span>
+          </div>
+          <div style="color: #ffffff; font-size: 0.9em; opacity: 0.95; font-weight: 600;">$<span id="metric-housecall-revenue">0</span></div>
+        </div>
+
+        <!-- Métrica: Total -->
+        <div style="background: #14B8A6; border-radius: 10px; padding: 18px 14px; text-align: center; box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3);">
+          <div style="font-size: 1.8em; margin-bottom: 8px;">💵</div>
+          <h4 style="color: #ffffff; margin: 0 0 8px 0; font-size: 0.85em; font-weight: 600;">Total Citas</h4>
+          <div style="color: #ffffff; font-size: 1.8em; font-weight: 800; margin: 4px 0;">
+            <span id="metric-total-count">0</span>
+          </div>
+          <div style="color: #ffffff; font-size: 0.9em; opacity: 0.95; font-weight: 600;">$<span id="metric-total-revenue">0</span></div>
+        </div>
+      </div>
+
+      <!-- Modal para agregar cita manual -->
+      <div id="manual-booking-form-section" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px; margin: 60px auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 40px #0002; padding: 32px 24px; position: relative;">
+          <button type="button" id="cancel-manual-form" style="position: absolute; top: 18px; right: 18px; background: #ef4444; color: white; border: none; border-radius: 50%; width: 36px; height: 36px; font-size: 1.3em; cursor: pointer;">&times;</button>
+          <h3 style="color: #7C3AED; margin-top: 0;">➕ Registrar Cita Manual</h3>
+          <form id="manual-booking-form">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+              <div>
+                <label style="color: #333; font-weight: 600;">👤 Nombre del Cliente:</label>
+                <input type="text" id="manual-client-name" required placeholder="Nombre completo" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+              </div>
+              <div>
+                <label style="color: #333; font-weight: 600;">📧 Email (opcional):</label>
+                <input type="email" id="manual-client-email" placeholder="cliente@email.com" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+              </div>
+              <div>
+                <label style="color: #333; font-weight: 600;">📱 Teléfono (opcional):</label>
+                <input type="tel" id="manual-client-phone" placeholder="787-000-0000" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+              </div>
+              <div>
+                <label style="color: #333; font-weight: 600;">📷 Instagram (opcional):</label>
+                <input type="text" id="manual-client-instagram" placeholder="@usuario" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+              </div>
+              <div>
+                <label style="color: #333; font-weight: 600;">✂️ Servicio:</label>
+                <select id="manual-service" required style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+                  <option value="">Selecciona servicio</option>
+                  <option value="Corte">Corte - $40</option>
+                  <option value="Barba">Corte y Barba - $40</option>
+                  <option value="Combo">Combo Completo - $50</option>
+                  <option value="HouseCall">House Call - $100</option>
+                </select>
+              </div>
+              <div>
+                <label style="color: #333; font-weight: 600;">📅 Fecha:</label>
+                <input type="date" id="manual-date" required style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+              </div>
+              <div>
+                <label style="color: #333; font-weight: 600;">🕐 Hora:</label>
+                <input type="time" id="manual-time" required style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+              </div>
+              <div id="manual-housecall-section" style="display: none;">
+                <label style="color: #333; font-weight: 600;">🏠 Pueblo (House Call):</label>
+                <input type="text" id="manual-housecall-address" placeholder="Ej: Ponce, San Juan" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+              </div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <button type="submit" class="btn-icon" style="background: #22C55E; color: white; flex: 1;">💾 Guardar Cita</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="filters">
+          <label for="filter-date" style="display:none;">Filtrar por fecha</label>
+          <input type="date" id="filter-date" placeholder="Filtrar por fecha">
+        <select id="filter-status">
+          <option value="">Todas las citas</option>
+          <option value="confirmed">✅ Confirmadas</option>
+          <option value="cancelled">❌ Canceladas</option>
+        </select>
+      </div>
+
+      <!-- Tabla de reservas -->
+      <div class="bookings-table">
+        <table>
+          <thead>
+            <tr>
+              <th>👤 Cliente</th>
+              <th>📧 Email</th>
+              <th>📱 Teléfono</th>
+              <th>📷 Instagram</th>
+              <th>✂️ Servicio</th>
+              <th>📅 Fecha</th>
+              <th>🕐 Hora</th>
+              <th>📝 Estado</th>
+              <th>⚙️ Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-body">
+            <tr class="loading">
+              <td colspan="9">📂 Cargando reservas...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Modal: Editar cita -->
+      <div id="edit-modal" class="modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2>✏️ Editar Cita</h2>
+            <button class="close-btn">&times;</button>
+          </div>
+          <form id="edit-form">
+            <input type="hidden" id="edit-id">
+            <div class="form-group">
+              <label>👤 Cliente:</label>
+              <input type="text" id="edit-name" readonly>
+            </div>
+            <div class="form-group">
+              <label>📧 Email:</label>
+              <input type="email" id="edit-email" readonly>
+            </div>
+            <div class="form-group">
+              <label>✂️ Servicio:</label>
+              <input type="text" id="edit-service" readonly>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>📅 Nueva Fecha:</label>
+                <input type="date" id="edit-date" required>
+              </div>
+              <div class="form-group">
+                <label>🕐 Nueva Hora:</label>
+                <select id="edit-time" required>
+                  <option value="">Selecciona hora</option>
+                  <option value="10:00">10:00 AM</option>
+                  <option value="11:00">11:00 AM</option>
+                  <option value="12:00">12:00 PM</option>
+                  <option value="14:00">02:00 PM</option>
+                  <option value="15:00">03:00 PM</option>
+                  <option value="16:00">04:00 PM</option>
+                  <option value="17:00">05:00 PM</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>📝 Notas:</label>
+              <textarea id="edit-notes" placeholder="Notas internas (no se envía al cliente)"></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-save">💾 Guardar Cambios</button>
+              <button type="button" class="btn-cancel">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Modal: Cancelar cita -->
+      <div id="cancel-modal" class="modal">
+        <div class="modal-content modal-small">
+          <div class="modal-header">
+            <h2>❌ Cancelar Cita</h2>
+            <button class="close-btn">&times;</button>
+          </div>
+          <form id="cancel-form">
+            <input type="hidden" id="cancel-id">
+            <p id="cancel-client-name"></p>
+            <div class="form-group">
+              <label>📝 Razón de cancelación:</label>
+              <textarea id="cancel-reason" placeholder="Ej: Cliente solicitó cancelación" required></textarea>
+            </div>
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="notify-client">
+                📧 Notificar al cliente por email
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-delete">❌ Confirmar Cancelación</button>
+              <button type="button" class="btn-cancel">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Mensaje de estado -->
+      <div id="status-message"></div>
+    </div>
+  </div>
+
+  <!-- Footer Principal -->
+  <footer class="footer container" id="contacto" role="contentinfo">
+    <div class="footer-grid">
+<div>
+  <strong class="footer-title">Zayas4ka Barber</strong><br>
+  Carolina, Puerto Rico<br>
+  <a class="footer-link" href="tel:+19393976152">+1 (939) 397-6152</a><br>
+  <a id="whats-link" class="footer-link" href="https://wa.me/19393976152" target="_blank" rel="noopener">WhatsApp directo</a>
+</div>
+
+      <div>
+        <strong class="footer-title">Horario</strong>
+        <ul class="hours">
+          <li>Mar–Sáb: 8:00am–7:00pm</li>
+          <li>Dom–Lun: Cerrado</li>
+        </ul>
+<a href="https://www.google.com/maps?q=18.401229,-65.978002" target="_blank" rel="noopener" style="color:#ffffff; font-weight:700; text-decoration: none; display:inline-block; margin-top:8px;">
+  📍 Abrir en Google Maps
+</a>
+      </div>
+      <div>
+        <strong class="footer-title">Confianza</strong>
+        <ul class="trust">
+          <li>⭐ 5 / Clientes satisfechos</li>
+          <li>🔒 Citas seguras</li>
+          <li>🗓️ Recordatorios via email</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footnote">
+      <small>© Zayas4ka Barber — Barbero Profesional Graduado. No-show, pierde cita.</small>
+    </div>
+  </footer>
+
+
+  <script type="module" src="../js/admin.js"></script>
+  <script src="../js/policies.js"></script>
+</body>
+</html>
